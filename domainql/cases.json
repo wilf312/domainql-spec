@@ -1,0 +1,72 @@
+[
+  {
+    "section": "Names",
+    "source": "type Query { _id2: ID }",
+    "names": ["Query", "_id2", "ID"]
+  },
+  {
+    "section": "Names",
+    "source": "type Query { 受注: ID 客户: ID 고객: ID order番号２: ID }",
+    "names": [
+      "Query",
+      "受注",
+      "ID",
+      "客户",
+      "ID",
+      "고객",
+      "ID",
+      "order番号２",
+      "ID"
+    ]
+  },
+  {
+    "section": "Variables",
+    "source": "query 照会($编号: ID!){ 고객(id: $编号){ user名 } }",
+    "names": ["照会", "编号", "ID", "고객", "id", "编号", "user名"]
+  },
+  {
+    "section": "Enum Value",
+    "source": "enum 状態 { 出荷待ち 已发货 주문완료 }",
+    "names": ["状態", "出荷待ち", "已发货", "주문완료"]
+  },
+  {
+    "section": "Names",
+    "source": "{ 𠮷野家 コーヒー ー端 か\u3099 }",
+    "names": ["𠮷野家", "コーヒー", "ー端", "か\u3099"]
+  },
+  {
+    "section": "Field Alias",
+    "schema": "type Query { 値: Int }",
+    "source": "{ が: 値 か\u3099: 値 }",
+    "keys": ["が", "か\u3099"]
+  },
+  {
+    "section": "Objects",
+    "source": "type Query { が: ID か\u3099: ID }",
+    "names": ["Query", "が", "ID", "か\u3099", "ID"]
+  },
+  {
+    "section": "Objects",
+    "source": "type Query { 顧客: ID 顧客: ID }",
+    "error": "validation",
+    "reason": "can only be defined once"
+  },
+  {
+    "section": "Reserved Names",
+    "source": "type Query { __顧客: ID }",
+    "error": "validation",
+    "reason": "must not begin"
+  },
+  { "section": "Int Value", "source": "{ f(x: 1顧客) }", "error": "lexical" },
+  { "section": "Float Value", "source": "{ f(x: 1.0円) }", "error": "lexical" },
+  { "section": "Names", "source": "{ ２件 }", "error": "lexical" },
+  { "section": "Names", "source": "{ \u3099か }", "error": "lexical" },
+  { "section": "Names", "source": "{ 顧\u200b客 }", "error": "lexical" },
+  { "section": "Names", "source": "{ 1 }", "error": "syntax" },
+  {
+    "section": "Names",
+    "source": "{ πόλη }",
+    "error": "lexical",
+    "future": true
+  }
+]
