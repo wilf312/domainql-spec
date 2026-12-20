@@ -10,23 +10,29 @@ jobs:
   test-spelling:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
       - run: npm ci
       - run: npm run test:spelling
   test-format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
       - run: npm ci
       - run: npm run test:format
       - run: npm run test:algorithm-format
   test-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
       - run: npm ci
       - run: npm run test:domainql
       - run: npm run test:build
@@ -40,10 +46,12 @@ jobs:
       - test-build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
       - run: npm ci
       - run: npm run build
       - uses: peaceiris/actions-gh-pages@v3
