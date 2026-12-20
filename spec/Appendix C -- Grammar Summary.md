@@ -53,12 +53,26 @@ NameStart ::
 
 - Letter
 - `_`
+- CJKStart
 
 NameContinue ::
 
-- Letter
+- NameStart
 - Digit
-- `_`
+- CJKContinueOnly
+
+CJKStart ::
+
+- "U+1100–U+1112, U+1161–U+1175, U+11A8–U+11C2, U+AC00–U+D7A3"
+- "U+3005, U+3007, U+3041–U+3096, U+309D–U+309F"
+- "U+30A1–U+30FA, U+30FC–U+30FF, U+31F0–U+31FF"
+- "U+3400–U+4DBF, U+4E00–U+9FFF, U+20000–U+2A6DF"
+- "U+2A700–U+2B81D, U+2B820–U+2CEAD, U+2CEB0–U+2EBE0"
+- "U+2EBF0–U+2EE5D, U+30000–U+3134A, U+31350–U+33479"
+
+CJKContinueOnly ::
+
+- "U+3099–U+309A, U+FF10–U+FF19"
 
 Letter :: one of
 

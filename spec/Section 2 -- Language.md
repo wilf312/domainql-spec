@@ -52,10 +52,9 @@ GraphQL documents are interpreted from a source text, which is a sequence of
 may be any Unicode code point from U+0000 to U+D7FF or U+E000 to U+10FFFF
 (informally referred to as _"characters"_ through most of this specification).
 
-A GraphQL document may be expressed only in the ASCII range to be as widely
-compatible with as many existing tools, languages, and serialization formats as
-possible and avoid display issues in text editors and source control. Non-ASCII
-Unicode scalar values may appear within {StringValue} and {Comment}.
+DomainQL documents may use non-ASCII Unicode scalar values in {Name},
+{StringValue} and {Comment}. Names use literal source characters. Unicode escape
+sequences cannot be used to spell a name.
 
 Note: An implementation which uses _UTF-16_ to represent GraphQL documents in
 memory (for example, JavaScript or Java) may encounter a _surrogate pair_. This
@@ -192,12 +191,26 @@ NameStart ::
 
 - Letter
 - `_`
+- CJKStart
 
 NameContinue ::
 
-- Letter
+- NameStart
 - Digit
-- `_`
+- CJKContinueOnly
+
+CJKStart ::
+
+- "U+1100–U+1112, U+1161–U+1175, U+11A8–U+11C2, U+AC00–U+D7A3"
+- "U+3005, U+3007, U+3041–U+3096, U+309D–U+309F"
+- "U+30A1–U+30FA, U+30FC–U+30FF, U+31F0–U+31FF"
+- "U+3400–U+4DBF, U+4E00–U+9FFF, U+20000–U+2A6DF"
+- "U+2A700–U+2B81D, U+2B820–U+2CEAD, U+2CEB0–U+2EBE0"
+- "U+2EBF0–U+2EE5D, U+30000–U+3134A, U+31350–U+33479"
+
+CJKContinueOnly ::
+
+- "U+3099–U+309A, U+FF10–U+FF19"
 
 Letter :: one of
 
@@ -223,9 +236,21 @@ token is always the longest possible valid sequence. The source characters
 {`a1`} cannot be interpreted as two tokens since {`a`} is followed by the
 {NameContinue} {`1`}.
 
-Note: Names in GraphQL are limited to the Latin <acronym>ASCII</acronym> subset
-of {SourceCharacter} in order to support interoperation with as many other
-systems as possible.
+In DomainQL, each alternative of {CJKStart} and {CJKContinueOnly} denotes one
+Unicode scalar value from the listed inclusive ranges (Unicode 17.0). The same
+rules apply to type names, field names, variables, aliases and enum values. For
+example, `受注２`, `客户`, `고객` and `𠮷野家` are valid names.
+
+Names are equal if and only if their Unicode scalar sequences are identical.
+Implementations must not normalize names for comparison, duplicate detection or
+response keys. For example, `が` (U+304C) and `が` (U+304B U+3099) are
+distinct. A response key preserves the alias as written, or the field name when
+there is no alias.
+
+The longest match makes `order番号２` a single token. Since both `顧` and `円`
+are {NameStart} characters, `1顧客` and `1.0円` violate the lookahead
+constraints on {IntValue} and {FloatValue}, respectively. The additional digits
+in {CJKContinueOnly} do not change the definition of {Digit}.
 
 **Reserved Names**
 

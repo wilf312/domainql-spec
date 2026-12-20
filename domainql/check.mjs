@@ -18,14 +18,41 @@ const [schema, query] = [
 ].map((m) => m[1]);
 cases.push({ schema, source: query, keys: ["受注"], variables: { 番号: "1" } });
 
+function nameGrammar(path) {
+  const text = read(path);
+  const first = text.indexOf("NameStart ::");
+  const last = text.indexOf("Letter ::", first);
+  assert(first >= 0 && last > first);
+  return text.slice(first, last);
+}
+const grammar = nameGrammar("../spec/Section 2 -- Language.md");
+assert.equal(grammar, nameGrammar("../spec/Appendix C -- Grammar Summary.md"));
+
+function ranges(rule) {
+  const body = grammar.split(rule + " ::\n\n")[1].split("\n\n")[0];
+  return body
+    .split("\n")
+    .flatMap((line) => {
+      assert.match(line, /^- ".*"$/);
+      return line
+        .slice(3, -1)
+        .split(", ")
+        .map((item) => {
+          assert.match(item, /^U\+[0-9A-F]{4,6}(?:–U\+[0-9A-F]{4,6})?$/);
+          return item
+            .split("–")
+            .map((code) => String.fromCodePoint(parseInt(code.slice(2), 16)))
+            .join("-");
+        });
+    })
+    .join("");
+}
+
 // Fixtures contain no comments or string literals. Map each extended name
 // to a unique ASCII name so the upstream parser can check the structure.
-const start =
-  /[A-Za-z_\u3005\u3007\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fc-\u30ff\u31f0-\u31ff\uac00-\ud7a3\u1100-\u1112\u1161-\u1175\u11a8-\u11c2\u3400-\u4dbf\u4e00-\u9fff\u{20000}-\u{2a6df}\u{2a700}-\u{2b81d}\u{2b820}-\u{2cead}\u{2ceb0}-\u{2ebe0}\u{2ebf0}-\u{2ee5d}\u{30000}-\u{3134a}\u{31350}-\u{33479}]/u;
-const token = new RegExp(
-  start.source + "(?:" + start.source + "|[0-9０-９\\u3099\\u309a])*",
-  "gu"
-);
+const start = "A-Za-z_" + ranges("CJKStart");
+const later = start + "0-9" + ranges("CJKContinueOnly");
+const token = new RegExp(`[${start}][${later}]*`, "gu");
 for (const test of cases) {
   const encoded = new Map(),
     original = new Map();

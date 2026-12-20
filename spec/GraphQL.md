@@ -1,6 +1,10 @@
 # GraphQL
 
-_Current Working Draft_
+_DomainQL Working Draft_
+
+This independent fork extends the GraphQL name grammar in [Names](#sec-Names)
+for Japanese, Chinese and Korean identifiers. References to GraphQL in this
+draft describe the language with these extensions.
 
 **Introduction**
 
