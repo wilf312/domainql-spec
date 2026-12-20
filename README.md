@@ -1,6 +1,47 @@
-[![The query language for modern APIs](./assets/banner.png)](https://graphql.org/)
+# DomainQL
 
-# GraphQL
+DomainQL is an independent, unofficial fork of the
+[GraphQL specification](https://github.com/graphql/graphql-spec). Use the terms
+your team uses for orders and customers directly in the API.
+
+```text
+type Query {
+  受注(id: ID!): 受注
+}
+
+type 受注 {
+  受注番号: ID!
+  得意先: 得意先!
+}
+
+type 得意先 {
+  会社名: String!
+}
+```
+
+```text
+query 注文照会($番号: ID!) {
+  受注(id: $番号) {
+    受注番号
+    得意先 { 会社名 }
+  }
+}
+```
+
+This draft aims to preserve existing ASCII GraphQL documents. The
+[first identifier set](./domainql/identifiers.md) prioritizes Japanese, Chinese
+and Korean.
+[Broader Unicode support](https://github.com/wilf312/domainql-spec/issues/5) is
+planned. This repository contains a draft specification. Existing GraphQL
+parsers, editors and code generators may reject these examples. Running them
+requires a compatible implementation.
+
+See the [license](./LICENSE.md). The following links and contribution
+instructions describe the upstream project.
+
+## Upstream GraphQL
+
+[![The query language for modern APIs](./assets/banner.png)](https://graphql.org/)
 
 <img alt="GraphQL Logo" align="right" src="https://graphql.org/img/logo.svg" width="15%" />
 
