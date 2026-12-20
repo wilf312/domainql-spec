@@ -13,7 +13,8 @@
     "url": "http://github.com/graphql/graphql-spec.git"
   },
   "scripts": {
-    "test": "npm run test:spelling && npm run test:format && npm run test:build",
+    "test:domainql": "node domainql/check.mjs",
+    "test": "npm run test:domainql && npm run test:spelling && npm run test:format && npm run test:build",
     "test:spelling": "cspell \"spec/**/*.md\" README.md LICENSE.md",
     "format": "prettier --write \"**/*.{md,yml,yaml,json}\"",
     "test:format": "prettier --check \"**/*.{md,yml,yaml,json}\" || npm run suggest:format",
